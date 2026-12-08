@@ -2,9 +2,9 @@ name: HK Stock Chan Theory Daily Scanner & Pages
 
 on:
   schedule:
-    # 每個週一至週五 UTC 08:20 執行（香港時間 HKT 16:20）
-    - cron: '20 8 * * 1-5'
-  workflow_dispatch:
+    # 逢星期一至五 UTC 09:15 執行（對應香港時間 HKT 17:15）
+    - cron: '15 9 * * 1-5'
+  workflow_dispatch: # 保留手動觸發按鈕，方便隨時測試
 
 permissions:
   contents: read
