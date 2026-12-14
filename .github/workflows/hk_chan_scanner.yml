@@ -18,9 +18,13 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
+    env:
+      TZ: Asia/Hong_Kong
 
     steps:
       - name: Checkout repository
@@ -40,6 +44,7 @@ jobs:
       - name: Run Chan Theory Scanner & Generate HTML
         run: |
           python scanner.py
+          test -f ./public/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
